@@ -1,101 +1,71 @@
-# MAZHOCDATA THE ANALYSIS CHALLENGE #2
+# Marketing Campaign Performance & ROI Analytics — MazHocData Challenge #2
 
-##  Mô tả thử thách
-Trong môi trường **tiếp thị kỹ thuật số** ngày nay, việc **hiểu rõ tác động của các chiến dịch quảng cáo** là chìa khóa để:
-- Nâng cao **mức độ tương tác (engagement)**  
-- Gia tăng **ROI (Return on Investment)**  
-- Phân bổ **ngân sách quảng cáo** hiệu quả hơn  
+![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
+![DAX](https://img.shields.io/badge/DAX-Data_Modeling-0078D4?style=for-the-badge)
+![Power Query](https://img.shields.io/badge/Power_Query-ETL-217346?style=for-the-badge)
+![Achievement](https://img.shields.io/badge/Top_15_Finalist-MazHocData_2025-brightgreen?style=for-the-badge)
 
-Thông qua **phân tích dữ liệu thực tế**, người tham gia sẽ:
-- Xây dựng **bảng điều khiển trực quan (Dashboard)** bằng **Power BI**  
-- Khám phá **yếu tố ảnh hưởng đến hiệu suất quảng cáo**  
-- Biến các **chỉ số thô** thành **thông tin chi tiết hữu ích** giúp tối ưu chiến lược marketing  
-
- Mục tiêu: Giải mã dữ liệu quảng cáo để **xác định kênh hoạt động kém**, **tối ưu hóa ngân sách** và **tăng tỷ lệ chuyển đổi**.
+## Project Overview
+This project analyzes **8,009 digital marketing campaigns** across 5 US cities, 4 social media channels, 3 languages, and 6 demographic segments to diagnose budget inefficiencies and maximize marketing ROI. Built for **MazHocData: The Analysis Challenge #2 (Jun 2025 – Jul 2025)**, the solution earned **Top 15 Finalist** recognition by translating raw campaign telemetry into a 4-page interactive Power BI executive report and concrete budget reallocation rules.
 
 ---
 
-##  Câu hỏi phân tích chính
-Phân tích các yếu tố ảnh hưởng đến hiệu suất quảng cáo và hiệu quả tiếp thị có thể giúp doanh nghiệp:
+## Executive KPI Scorecard (Full Dataset)
 
--  **Tối đa hóa ROI**: Xác định **chiến dịch và kênh có hiệu suất cao nhất**  
--  **Tối ưu hóa ngân sách**: Tập trung vào **các chiến lược mang lại lợi nhuận tốt nhất**  
--  **Cải thiện nhắm mục tiêu (targeting)**: Xác định **đối tượng chuyển đổi cao nhất**  
--  **Tăng chuyển đổi (conversion)**: Dựa trên **phân tích thông điệp & kênh quảng cáo**
+| Metric | Value | MoM Trend | Business Context |
+| :--- | :---: | :---: | :--- |
+| **Total Campaigns** | **8,009** | +6.57% | Full-year campaign volume across all channels |
+| **Total Campaign Cost** | **$62.33M** | +7.68% | Total ad spend across 5 target cities |
+| **Total Revenue** | **$212.92M** | +2.72% | Gross revenue generated from campaign conversions |
+| **Net Profit** | **$142.12M** | +0.42% | Overall profit margin of **47.26%** (-0.09% MoM) |
+| **Conversion Rate (CR)** | **7.99%** | +2.01% | Click Rate (CTR) at **31.41%**; CPC **$0.46**; CPL **$9.00** |
+| **Average ROI** | **3.16** | -1.98% | Return on investment across all active campaigns |
+| **Unprofitable Campaigns** | **2,188 (27.32%)** | +7.87% | Campaigns operating at a net financial loss |
+| **Total Campaign Loss** | **$8.47M** | -2.42% | Capital burned by underperforming campaigns |
 
 ---
 
-## 📊 Dashboard Power BI
-Dưới đây là các **ảnh chụp màn hình Dashboard** được xây dựng trong Power BI nhằm trực quan hóa dữ liệu quảng cáo và hiệu suất chiến dịch.
+## Dashboard Architecture (4 Interactive Pages)
+
+The Power BI report uses **Power Query** for data cleansing, custom **DAX measures** (MoM variance, profit margin, conversion rate, campaign burn rate), and **Field Parameters** allowing stakeholders to dynamically switch visuals across 6 core KPIs (`# Campaigns`, `Conversion Rate`, `Loss`, `Profit`, `ROI`, `Spend`):
+
+1. **Campaign Performance Overview:** Tracks executive KPI cards, monthly performance trends, top 10 companies by loss/profit, and loss share across language, channel, and location.
+2. **Target Audience & Customer Segment:** Evaluates revenue, CPC (`$0.46`), CPL (`$9.00`), and CTR (`31.41%`) across age groups (`18–24`, `25–34`, `35–44`), genders, customer verticals (`Fashion`, `Food`), and campaign goals.
+3. **Channel & Location Efficiency:** Compares cost efficiency, profit margin, and lead generation across companies, channels, and cities using dynamic dimension switchers.
+4. **Loss & Campaign Burn Diagnostics:** Isolates the **2,188 unprofitable campaigns (`$8.47M` loss)** to pinpoint exact combinations of channels, cities, demographics, and brands driving budget waste.
 
 <p align="center">
   <table>
     <tr>
-      <td><img width="560" alt="Dashboard 1" src="https://github.com/user-attachments/assets/b2a6900b-e436-4f5a-8044-8466d990140b" /></td>
-      <td><img width="560" alt="Dashboard 2" src="https://github.com/user-attachments/assets/6af15dee-4f6f-4e5a-900c-3d2718548d3e" /></td>
+      <td><img width="560" alt="Campaign Performance Overview" src="assets/dashboard_1_overview.png" /></td>
+      <td><img width="560" alt="Target Audience & Segment" src="assets/dashboard_2_audience.png" /></td>
     </tr>
     <tr>
-      <td><img width="560" alt="Dashboard 3" src="https://github.com/user-attachments/assets/3ed90340-5697-4d25-b1de-400cd07072ed" /></td>
-      <td><img width="560" alt="Dashboard 4" src="https://github.com/user-attachments/assets/8911d539-be04-4767-8fce-856c7029314f" /></td>
+      <td><img width="560" alt="Channel & Location Efficiency" src="assets/dashboard_3_efficiency.png" /></td>
+      <td><img width="560" alt="Loss & Campaign Burn Diagnostics" src="assets/dashboard_4_loss_burn.png" /></td>
     </tr>
   </table>
 </p>
 
 ---
 
-## Phát hiện chính
-- **Women 25–44**: ROI & CR cao nhất.  
-- **Fashion (Q3)** và 🍽️ **Food (Q4)**: hoạt động hiệu quả theo mùa.  
-- **Spanish** là ngôn ngữ hiệu quả nhất; **French** kém nhất.  
-- **Facebook** và **Instagram** hiệu quả nhất; **Pinterest** kém nhất.  
-- **New York**, **Austin** hiệu quả cao; **Los Angeles** lãng phí ngân sách.
+## Key Analytical Findings
 
-**Nhóm hiệu quả nhất:** Women 25–44, Spanish/English, Instagram/Facebook, Food & Fashion, New York/Austin.  
-**Nhóm kém hiệu quả:** Men 18–34, French, Pinterest, Los Angeles.
-
----
-
-## Chiến dịch kém hiệu quả
-**Product Launch** → CR thấp (0.07), ROI thấp (3.12), chi phí cao, kênh Pinterest, target sai.
+* **Pinterest Is the Primary Budget Drain:** Out of **$8.47M** in total campaign losses, **Pinterest alone accounts for 64.85% (~$5.49M)** and **64.44% (~1,410)** of all burned campaigns—more than 5x the loss share of **Twitter (12.79%)**, **Facebook (11.32%)**, or **Instagram (11.04%)**.
+* **Geographic Loss Concentration:** **Los Angeles** leads all cities in wasted spend with **$1.87M in losses** (492 burned campaigns), followed by **Las Vegas ($1.72M / 469 campaigns)** and **Austin ($1.69M / 405 campaigns)**, whereas **New York ($1.61M / 401 campaigns)** and **Miami ($1.58M / 421 campaigns)** demonstrate tighter cost containment.
+* **Demographic & Goal Divergence:**
+  * **High-Performing Segments:** **Women 25–44** deliver the strongest conversion efficiency and lowest campaign burn counts (**344** burned campaigns for Women 35–44; **340** for Women 18–24), particularly when targeted via **Facebook** and **Instagram**.
+  * **High-Burn Segments:** **Men 25–34 (386 burned campaigns)** and **Men 18–24 (384 burned campaigns)** exhibit the highest failure rates, especially on **Product Launch** campaigns (low CR and 3.12 ROI) routed through Pinterest.
+* **Uniform Loss Across Languages:** Unlike channel skew, total losses are distributed almost evenly across **English (34.75%)**, **Spanish (33.11%)**, and **French (32.14%)**, indicating that creative/channel-audience mismatch—rather than language alone—drives campaign burn.
+* **Seasonality Patterns:** **Fashion** peaks in ROI during **Q3 (Jun–Sep)**, **Food** achieves peak conversion rates in **Q4 (Nov–Dec)**, while **Q1 (Feb–Apr)** sees softer direct-response ROI and is better suited for upper-funnel brand awareness.
 
 ---
 
-## Chiến lược tối ưu
-1. **Tăng ngân sách:**  
-   - Women 25–44, Spanish, Facebook/Instagram, New York/Austin.  
-2. **Cắt giảm:**  
-   - Pinterest, French language, Men 18–24.  
-3. **Cá nhân hóa thông điệp** theo mục tiêu: Sales / Launch / Retargeting.
+## Actionable Recommendations
 
----
-
-## Xu hướng theo mùa
-- **6–9 (Q3):** Fashion – ROI cao.  
-- **11–12 (Q4):** Food – CR cao.  
-- **2–4 (Q1):** ROI thấp → nên tập trung Branding.
-
----
-
-## Tối ưu hoá tổng thể
-- **Phân bổ ngân sách hợp lý** → tập trung kênh & audience hiệu quả.  
-- **Ưu tiên nhóm Women 25–44** trên Facebook/Instagram.  
-- **Giảm ngân sách Pinterest & French** để tránh burn.
-
----
-
-## Gợi ý chiến dịch
-
-| Campaign | Mục tiêu | Đối tượng | Kênh | Thông điệp chính |
-|-----------|-----------|------------|-------|------------------|
-| Increase Sales | Bán hàng | Women 25–34 (Spanish/English) | IG/Facebook | “Ưu đãi có hạn, mua ngay!” |
-| Product Launch | Nhận diện | Men 25–34 (English) | Facebook | “Đồng hành cùng bạn, vươn tới thành công” |
-| Market Expansion | Mở rộng thị trường | Women 35–44 (Spanish) | Facebook | “Kết nối & truyền cảm hứng” |
-| Retargeting | Chuyển đổi lại | Women 25–44 | Mọi kênh | “Hàng vẫn trong giỏ – Mua ngay!” |
-
----
-
-## Kết luận
-Việc tối ưu ngân sách theo **đối tượng, kênh, ngôn ngữ, mùa vụ** giúp doanh nghiệp:  
-- Giảm lãng phí quảng cáo  
-- Tăng tỷ lệ chuyển đổi  
-- Tối đa hóa lợi nhuận   
+| Action Priority | Target Segment / Lever | Strategic Adjustment | Expected Business Impact |
+| :--- | :--- | :--- | :--- |
+| **1. Cut & Reallocate** | **Pinterest & Los Angeles** | Cap Pinterest spend on direct-response goals; shift budget to **Instagram & Facebook** and audit LA audience targeting | Directly addresses **64.85%** of total campaign loss (`$8.47M` pool) |
+| **2. Scale Winners** | **Women 25–44 (EN / ES)** | Increase budget allocation on Meta channels for **Increase Sales** (Women 25–34) and **Market Expansion** (Women 35–44) | Maximizes net profit margin (currently **47.26%**) and CR (**7.99%**) |
+| **3. Restructure Goal** | **Product Launch Campaigns** | Move Product Launch campaigns off Pinterest onto Facebook/Instagram with awareness-focused creatives for Men 25–34 | Reduces the **27.32%** campaign burn rate and lifts ROI above **3.16** |
+| **4. Seasonal Pacing** | **Fashion (Q3) & Food (Q4)** | Front-load conversion budgets for Fashion in Jun–Sep and Food in Nov–Dec; shift Q1 spend to low-CPC branding | Aligns spend spikes with peak seasonal conversion windows |
